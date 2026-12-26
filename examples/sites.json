@@ -1,0 +1,57 @@
+{
+  "labels": {
+    "critical": "Critical",
+    "warning": "Warning",
+    "ok": "OK",
+    "inactive": "Inactive",
+    "requested": "Requested",
+    "retrieved": "Retrieved",
+    "accepted": "Accepted",
+    "applied": "Applied",
+    "overdue": "Overdue",
+    "out_of_sync": "Out of sync",
+    "conflict": "Conflict",
+    "connected": "Online",
+    "disconnected": "Offline",
+    "over_limit": "Over limit",
+    "stale": "Stale"
+  },
+  "sites": [
+    {
+      "site_id": "default",
+      "telemetry_stale_after_seconds": 120,
+      "power_tolerance_percent": 1.0,
+      "clock_skew_allowance_seconds": 5,
+      "controllers": [
+        {
+          "controller_id": "default",
+          "apply_timeout_seconds": 60,
+          "event_names": {
+            "controller_connected": "connected",
+            "controller_disconnected": "disconnected",
+            "command_retrieved": "retrieved",
+            "command_accepted": "accepted",
+            "command_applied": "applied"
+          },
+          "transitions": {
+            "requested": ["retrieved"],
+            "retrieved": ["retrieved", "accepted"],
+            "accepted": ["applied"],
+            "applied": ["applied"]
+          },
+          "applied_state": "applied"
+        }
+      ]
+    },
+    {
+      "site_id": "dc-rwc-01",
+      "name": "Redwood City",
+      "controllers": [
+        {
+          "controller_id": "ctrl-rwc-01",
+          "apply_timeout_seconds": 90
+        }
+      ]
+    }
+  ]
+}

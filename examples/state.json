@@ -1,0 +1,329 @@
+{
+  "sites": [
+    {
+      "baseline_power_kw": 10000.0,
+      "site_id": "dc-rwc-01",
+      "name": "Redwood City",
+      "as_of": "2026-08-12T14:18:30Z",
+      "severity": "warning",
+      "limit_kw": 7500.0,
+      "current_power": {
+        "measurement": {
+          "measurement_id": "tm-004",
+          "observed_at": "2026-08-12T14:16:00Z",
+          "power_kw": 7520.0,
+          "limit_kw": 7500.0,
+          "over_limit": false
+        },
+        "age_seconds": 150.0,
+        "stale": true
+      },
+      "controllers": [
+        {
+          "controller_id": "ctrl-rwc-01",
+          "connection": "connected",
+          "connection_reported_at": "2026-08-12T14:06:00Z",
+          "commands": [
+            {
+              "records": [
+                {
+                  "id": "req-001",
+                  "received_at": "2026-08-12T14:00:00Z",
+                  "idempotency_key": "power-event-204:dc-rwc-01:v1",
+                  "replaces_idempotency_key": null,
+                  "site_id": "dc-rwc-01",
+                  "controller_id": "ctrl-rwc-01",
+                  "target_max_power_kw": 8000.0,
+                  "effective_at": "2026-08-12T14:05:00Z",
+                  "expires_at": "2026-08-12T14:30:00Z",
+                  "reason": "Power event 204"
+                }
+              ],
+              "contradictory": false,
+              "effective_from": "2026-08-12T14:05:00Z",
+              "effective_until": "2026-08-12T14:15:00Z",
+              "state": "applied",
+              "applied_at": "2026-08-12T14:06:40Z",
+              "severity": "critical",
+              "history": [
+                {
+                  "at": "2026-08-12T14:00:00Z",
+                  "event": "requested",
+                  "record_id": "req-001"
+                },
+                {
+                  "at": "2026-08-12T14:04:30Z",
+                  "event": "retrieved",
+                  "record_id": "ctl-002"
+                },
+                {
+                  "at": "2026-08-12T14:06:10Z",
+                  "event": "accepted",
+                  "record_id": "ctl-006"
+                },
+                {
+                  "at": "2026-08-12T14:06:30Z",
+                  "event": "overdue",
+                  "record_id": null
+                },
+                {
+                  "at": "2026-08-12T14:06:40Z",
+                  "event": "applied",
+                  "record_id": "ctl-007"
+                }
+              ],
+              "uncertainties": [
+                {
+                  "code": "applied_again",
+                  "message": "It was reported as applied at 14:06:40 and at 14:07:00. The controller either sent the report again or applied the command again.",
+                  "record_id": "ctl-012"
+                },
+                {
+                  "code": "delivered_early",
+                  "message": "The controller received it 30 s before its start and may have applied it too early.",
+                  "record_id": "ctl-002"
+                },
+                {
+                  "code": "offline_at_start",
+                  "message": "The controller was offline when the command started.",
+                  "record_id": "ctl-003"
+                }
+              ]
+            },
+            {
+              "records": [
+                {
+                  "id": "req-003",
+                  "received_at": "2026-08-12T14:12:00Z",
+                  "idempotency_key": "power-event-204:dc-rwc-01:v2",
+                  "replaces_idempotency_key": "power-event-204:dc-rwc-01:v1",
+                  "site_id": "dc-rwc-01",
+                  "controller_id": "ctrl-rwc-01",
+                  "target_max_power_kw": 7500.0,
+                  "effective_at": "2026-08-12T14:15:00Z",
+                  "expires_at": "2026-08-12T14:30:00Z",
+                  "reason": "Power event 204 - revised target"
+                }
+              ],
+              "contradictory": false,
+              "effective_from": "2026-08-12T14:15:00Z",
+              "effective_until": "2026-08-12T14:30:00Z",
+              "state": "applied",
+              "applied_at": "2026-08-12T14:15:35Z",
+              "severity": "ok",
+              "history": [
+                {
+                  "at": "2026-08-12T14:12:00Z",
+                  "event": "requested",
+                  "record_id": "req-003"
+                },
+                {
+                  "at": "2026-08-12T14:15:05Z",
+                  "event": "retrieved",
+                  "record_id": "ctl-009"
+                },
+                {
+                  "at": "2026-08-12T14:15:10Z",
+                  "event": "accepted",
+                  "record_id": "ctl-010"
+                },
+                {
+                  "at": "2026-08-12T14:15:35Z",
+                  "event": "applied",
+                  "record_id": "ctl-011"
+                }
+              ],
+              "uncertainties": []
+            }
+          ]
+        }
+      ],
+      "measurements": [
+        {
+          "measurement_id": "tm-001",
+          "observed_at": "2026-08-12T13:59:00Z",
+          "power_kw": 10020.0,
+          "limit_kw": null,
+          "over_limit": false
+        },
+        {
+          "measurement_id": "tm-005",
+          "observed_at": "2026-08-12T14:01:00Z",
+          "power_kw": 9990.0,
+          "limit_kw": null,
+          "over_limit": false
+        },
+        {
+          "measurement_id": "tm-003",
+          "observed_at": "2026-08-12T14:05:30Z",
+          "power_kw": 9100.0,
+          "limit_kw": 8000.0,
+          "over_limit": true
+        },
+        {
+          "measurement_id": "tm-002",
+          "observed_at": "2026-08-12T14:07:00Z",
+          "power_kw": 8050.0,
+          "limit_kw": 8000.0,
+          "over_limit": false
+        },
+        {
+          "measurement_id": "tm-004",
+          "observed_at": "2026-08-12T14:16:00Z",
+          "power_kw": 7520.0,
+          "limit_kw": 7500.0,
+          "over_limit": false
+        }
+      ],
+      "record_outcomes": [
+        {
+          "kind": "command",
+          "record_id": "req-001",
+          "received_at": "2026-08-12T14:00:00Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "command",
+          "record_id": "req-002",
+          "received_at": "2026-08-12T14:00:02Z",
+          "outcome": "duplicate",
+          "reason": null
+        },
+        {
+          "kind": "command",
+          "record_id": "req-003",
+          "received_at": "2026-08-12T14:12:00Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "event",
+          "record_id": "ctl-001",
+          "received_at": "2026-08-12T13:58:01Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "event",
+          "record_id": "ctl-002",
+          "received_at": "2026-08-12T14:04:31Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "event",
+          "record_id": "ctl-003",
+          "received_at": "2026-08-12T14:04:46Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "event",
+          "record_id": "ctl-004",
+          "received_at": "2026-08-12T14:06:01Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "event",
+          "record_id": "ctl-005",
+          "received_at": "2026-08-12T14:06:06Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "event",
+          "record_id": "ctl-006",
+          "received_at": "2026-08-12T14:06:11Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "event",
+          "record_id": "ctl-007",
+          "received_at": "2026-08-12T14:06:41Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "event",
+          "record_id": "ctl-007",
+          "received_at": "2026-08-12T14:06:45Z",
+          "outcome": "duplicate",
+          "reason": null
+        },
+        {
+          "kind": "event",
+          "record_id": "ctl-009",
+          "received_at": "2026-08-12T14:15:06Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "event",
+          "record_id": "ctl-010",
+          "received_at": "2026-08-12T14:15:11Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "event",
+          "record_id": "ctl-011",
+          "received_at": "2026-08-12T14:15:36Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "event",
+          "record_id": "ctl-012",
+          "received_at": "2026-08-12T14:16:00Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "measurement",
+          "record_id": "tm-001",
+          "received_at": "2026-08-12T13:59:02Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "measurement",
+          "record_id": "tm-002",
+          "received_at": "2026-08-12T14:07:03Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "measurement",
+          "record_id": "tm-002",
+          "received_at": "2026-08-12T14:07:05Z",
+          "outcome": "duplicate",
+          "reason": null
+        },
+        {
+          "kind": "measurement",
+          "record_id": "tm-003",
+          "received_at": "2026-08-12T14:08:00Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "measurement",
+          "record_id": "tm-004",
+          "received_at": "2026-08-12T14:16:03Z",
+          "outcome": "used",
+          "reason": null
+        },
+        {
+          "kind": "measurement",
+          "record_id": "tm-005",
+          "received_at": "2026-08-12T14:18:00Z",
+          "outcome": "used",
+          "reason": null
+        }
+      ]
+    }
+  ]
+}

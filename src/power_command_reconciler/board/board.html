@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sites</title>
+<style>
+/* board.css */
+</style>
+</head>
+<body>
+<div id="page">
+  <aside>
+    <h1>Sites</h1>
+    <div id="sites"></div>
+    <div id="legend"></div>
+  </aside>
+  <main>
+    <header>
+      <h1 id="name"></h1>
+      <span id="as-of" class="muted"></span>
+      <div id="replay" hidden>
+        <button id="play"></button>
+        <input id="slider" type="range" min="0" aria-label="Replay position">
+        <span id="clock"></span>
+        <button id="exit">Exit</button>
+      </div>
+      <button id="enter">Replay</button>
+    </header>
+    <section class="card" aria-label="Power">
+      <div id="power"></div>
+      <div id="chart"></div>
+    </section>
+    <div id="controllers"></div>
+  </main>
+</div>
+<div id="tooltip" hidden></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+/* board.js */
+</script>
+</body>
+</html>

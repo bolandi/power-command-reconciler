@@ -1,0 +1,112 @@
+:root {
+  color-scheme: light;
+  --page: #f6f6f5;
+  --surface: #fff;
+  --text: #191919;
+  --muted: #666;
+  --line: #e3e3e1;
+  --critical: #dc3c3d;
+  --warning: #fbb315;
+  --ok: #0aac23;
+  --inactive: #9c9c9c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #111;
+    --surface: #191919;
+    --text: #efefef;
+    --muted: #9c9c9c;
+    --line: #333;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.4 system-ui, sans-serif; }
+h1, h2 { margin: 0; font-size: 17px; }
+button {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.muted { color: var(--muted); }
+.card { padding: 16px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.dot { flex: none; width: 12px; height: 12px; border-radius: 50%; }
+
+/* Layout: one screen. Only the sites and the controllers scroll. */
+#page {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 16px;
+  max-width: 1700px;
+  height: 100dvh;
+  margin: 0 auto;
+  padding: 16px;
+}
+main { display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); gap: 12px; min-height: 0; }
+
+/* Sites */
+aside { display: flex; flex-direction: column; min-height: 0; }
+#sites { display: grid; flex: 1; gap: 8px; align-content: start; min-height: 0; margin-top: 12px; overflow-y: auto; }
+#sites button { display: flex; gap: 10px; align-items: center; padding: 12px; font-weight: 600; text-align: left; white-space: normal; }
+#sites button[aria-pressed=true] { outline: 2px solid var(--text); outline-offset: -2px; }
+#legend { display: grid; gap: 4px; padding-top: 12px; color: var(--muted); font-size: 13px; }
+#legend div { display: flex; gap: 8px; align-items: center; }
+#legend .dot { width: 9px; height: 9px; }
+
+/* Header and replay */
+header { display: flex; gap: 12px; align-items: center; min-height: 38px; }
+#replay { display: flex; flex: 1; gap: 12px; align-items: center; max-width: 640px; }
+#slider { flex: 1; min-width: 80px; accent-color: var(--text); }
+#clock { font-weight: 600; font-variant-numeric: tabular-nums; }
+#enter { margin-left: auto; }
+
+/* Power */
+#power { display: flex; gap: 48px; margin-bottom: 8px; }
+#power div { display: flex; gap: 10px; align-items: center; }
+#power strong { font-size: 20px; }
+#chart { height: 190px; }
+#chart svg { display: block; }
+#chart text { fill: var(--muted); font-size: 12px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+#chart .value { fill: var(--text); font-weight: 600; }
+#tooltip {
+  position: fixed;
+  z-index: 1;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--surface);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+/* Controllers and their commands */
+#controllers { display: grid; gap: 12px; align-content: start; min-height: 0; overflow: hidden auto; }
+.controller-name { display: flex; gap: 12px; align-items: baseline; margin-bottom: 8px; }
+.command { border-top: 1px solid var(--line); }
+.command summary {
+  display: grid;
+  grid-template-columns: 12px 80px 120px 1fr 10px;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 0;
+  list-style: none;
+  cursor: pointer;
+}
+.command summary::-webkit-details-marker { display: none; }
+.command[open] .arrow { transform: rotate(90deg); }
+.history { margin: 0; padding: 0 0 10px 24px; font-size: 14px; list-style: none; }
+.history li { display: grid; grid-template-columns: 80px 120px 1fr; gap: 12px; padding: 3px 0; }
+.history time { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  #page { grid-template-columns: minmax(0, 1fr); height: auto; }
+  main { grid-template-rows: none; }
+  header, #power { flex-wrap: wrap; }
+}
